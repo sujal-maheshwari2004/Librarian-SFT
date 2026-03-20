@@ -1,0 +1,31 @@
+﻿{
+  "name": "Librarian-Chat-v1",
+  "base_checkpoint": "./base_model/best.pt",
+  "model_config": "./base_model/model_130M.json",
+  "tokenizer_path": "./base_model/tokenizer.json",
+  "dataset": {
+    "hf_name": "daily_dialog",
+    "hf_config": null,
+    "split_train": "train",
+    "split_val": "validation",
+    "prompt_template": "{dialog}",
+    "completion_field": "dialog",
+    "max_prompt_len": 384,
+    "max_completion_len": 128
+  },
+  "method": "bitfit",
+  "training": {
+    "lr": 0.0001,
+    "min_lr": 1e-05,
+    "warmup_steps": 200,
+    "total_steps": 5000,
+    "batch_size": 16,
+    "grad_accum": 4,
+    "weight_decay": 0.0,
+    "mixed_precision": true,
+    "eval_interval": 500,
+    "save_interval": 1000,
+    "device": "cuda"
+  },
+  "eval_metric": "perplexity"
+}

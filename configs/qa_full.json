@@ -1,0 +1,41 @@
+﻿{
+  "name": "Librarian-QA-v1",
+
+  "base_checkpoint": "./base_model/best.pt",
+  "model_config":    "./base_model/model_130M.json",
+  "tokenizer_path":  "./base_model/tokenizer.json",
+
+  "dataset": {
+    "hf_name":            "rajpurkar/squad",
+    "hf_config":          null,
+    "split_train":        "train",
+    "split_val":          "validation",
+    "prompt_template":    "Context: {context}\nQuestion: {question}\nAnswer:",
+    "completion_field":   "answers.text[0]",
+    "max_prompt_len":     384,
+    "max_completion_len": 64
+  },
+
+  "method": "lora",
+  "lora": {
+    "rank":    8,
+    "alpha":   16,
+    "dropout": 0.05
+  },
+
+  "training": {
+    "lr":              0.0003,
+    "min_lr":          0.00003,
+    "warmup_steps":    200,
+    "total_steps":     5000,
+    "batch_size":      16,
+    "grad_accum":      4,
+    "weight_decay":    0.01,
+    "mixed_precision": true,
+    "eval_interval":   500,
+    "save_interval":   1000,
+    "device":          "cuda"
+  },
+
+  "eval_metric": "exact_match"
+}
